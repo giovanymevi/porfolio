@@ -1,0 +1,101 @@
+---
+// src/components/About.astro
+---
+
+<section id="about" class="about">
+  <div class="container">
+    <h2>Sobre mí</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          Soy Giovanny Mendoza Villamizar, un apasionado desarrollador con experiencia en la creación
+          de aplicaciones web y móviles. Mi objetivo es combinar funcionalidad y diseño para crear
+          experiencias digitales excepcionales.
+        </p>
+        <p>
+          Con formación en [tu área de estudio] y [X años] de experiencia en el sector, me especializo
+          en tecnologías modernas como JavaScript, React, Node.js y más.
+        </p>
+        <p>
+          Cuando no estoy programando, me gusta [tus hobbies/intereses], lo que me ayuda a mantener
+          un equilibrio creativo y abordar los problemas desde diferentes perspectivas.
+        </p>
+      </div>
+      <div class="about-info">
+        <div class="info-item">
+          <strong>Nombre:</strong>
+          <span>Giovanny Mendoza Villamizar</span>
+        </div>
+        <div class="info-item">
+          <strong>Email:</strong>
+          <span>giovanny.mendoza@email.com</span>
+        </div>
+        <div class="info-item">
+          <strong>Ubicación:</strong>
+          <span>Bogotá, Colombia</span>
+        </div>
+        <div class="info-item">
+          <strong>Disponibilidad:</strong>
+          <span>Disponible para proyectos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 5rem 2rem;
+    background: #f8f9fa;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .about h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #333;
+  }
+  
+  .about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+  }
+  
+  .about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    color: #555;
+  }
+  
+  .about-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .info-item strong {
+    color: #0070f3;
+    margin-bottom: 0.5rem;
+  }
+  
+  @media (max-width: 768px) {
+    .about-content {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

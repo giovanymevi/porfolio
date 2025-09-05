@@ -1,0 +1,137 @@
+---
+// src/components/Header.astro
+const navigation = [
+  { name: 'Inicio', href: '#hero' },
+  { name: 'Sobre mí', href: '#about' },
+  { name: 'Habilidades', href: '#skills' },
+  { name: 'Proyectos', href: '#projects' },
+  { name: 'Experiencia', href: '#experience' },
+  { name: 'Contacto', href: '#contact' },
+];
+---
+
+<header class="header">
+  <nav class="nav">
+    <div class="nav-brand">
+      <a href="#hero">Giovanny Mendoza V.</a>
+    </div>
+    <ul class="nav-menu">
+      {navigation.map(item => (
+        <li class="nav-item">
+          <a href={item.href}>{item.name}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="nav-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+  }
+  
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .nav-brand a {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: #333;
+  }
+  
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+  
+  .nav-item a {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s;
+  }
+  
+  .nav-item a:hover {
+    color: #0070f3;
+  }
+  
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  
+  .nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 3px 0;
+    transition: 0.3s;
+  }
+  
+  @media (max-width: 768px) {
+    .nav-menu {
+      position: fixed;
+      left: -100%;
+      top: 70px;
+      flex-direction: column;
+      background-color: white;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+      padding: 2rem 0;
+    }
+    
+    .nav-menu.active {
+      left: 0;
+    }
+    
+    .nav-toggle {
+      display: flex;
+    }
+    
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .nav-toggle.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    
+    .nav-toggle.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+</style>
+
+<script>
+  // Toggle menu para móviles
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+  
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      navToggle.classList.toggle('active');
+    });
+  }
+</script>

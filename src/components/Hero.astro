@@ -1,0 +1,114 @@
+---
+// src/components/Hero.astro
+---
+
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1>Giovanny Mendoza Villamizar</h1>
+    <h2>Desarrollador Full Stack</h2>
+    <p>Creando soluciones digitales innovadoras y eficientes</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">Ver proyectos</a>
+      <a href="#contact" class="btn btn-secondary">Contactar</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="/images/avatar.jpg" alt="Giovanny Mendoza Villamizar" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem 2rem;
+    gap: 2rem;
+  }
+  
+  .hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+  
+  .hero-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #0070f3;
+  }
+  
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #666;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  
+  .btn-primary {
+    background: #0070f3;
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+  
+  .btn-secondary {
+    border: 2px solid #0070f3;
+    color: #0070f3;
+  }
+  
+  .btn-secondary:hover {
+    background: #0070f3;
+    color: white;
+  }
+  
+  .hero-image img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #0070f3;
+  }
+  
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column-reverse;
+      text-align: center;
+      padding-top: 8rem;
+    }
+    
+    .hero-content h1 {
+      font-size: 2.5rem;
+    }
+    
+    .hero-content h2 {
+      font-size: 1.5rem;
+    }
+    
+    .hero-buttons {
+      justify-content: center;
+    }
+    
+    .hero-image img {
+      width: 200px;
+      height: 200px;
+    }
+  }
+</style>
